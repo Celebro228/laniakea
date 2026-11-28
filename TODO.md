@@ -1,6 +1,6 @@
 [x] Xbps
-[ ] Drivers
-[ ] Connect to github
+[x] Drivers
+[x] Connect to github
 [ ] Cli
 [ ] Efi loader
 [ ] Bios loader
