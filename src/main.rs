@@ -30,6 +30,7 @@ fn main() {
     for cpu in sys.cpus() {
         println!("CPU: {:?}", cpu.brand());
         println!("Usage: {:?}", cpu.frequency());
+        println!("{}", std::env::consts::ARCH);
         println!("----------------");
     }
 }
