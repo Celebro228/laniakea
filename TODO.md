@@ -1,7 +1,2 @@
-[x] Xbps
-[x] Drivers
-[x] Connect to github
-[ ] Cli
-[ ] Efi loader
-[ ] Bios loader
-[ ] Kernel
+[ ] Настроить rc.conf
+[ ] Запускать сервисы через Mango WM ради скорости
