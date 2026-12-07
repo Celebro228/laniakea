@@ -1,24 +1,13 @@
 #!/bin/sh
+source ./func.sh
 
-ok() {
-    printf "$1 \033[92m[подтверждение]\033[0m "
-    read -r ok
-}
-
-question() {
-    printf "$1 \033[91m[y/N]\033[0m "
-    read -r answer
-}
-
-# Имя хоста
-echo "laniakea" > /mnt/etc/hostname
-ok "hostname установлен"
+# Имя пользователя
+echo "Введите имя пользователя:"
+read -r username
 
 # Создать пользователя?
 question "Создать пользователя?"
 if [ "$answer" = "y" ]; then
-    echo "Введите имя пользователя:"
-    read -r username
     useradd -m -G wheel "$username"
     echo "Введите пароль для пользователя $username:"
     passwd "$username"
@@ -38,40 +27,17 @@ xbps-install -S void-repo-nonfree
 ok "Репозиторий nonfree включен"
 
 # Установка пакетов
-xbps-install -S mangowc yazi helix foot fuzzel wbg  iwd dbus cronie tlp xdg-desktop-portal alsa-utils apulse bluez bluez-alsa
+xbps-install -S iwd dbus cronie tlp tlp-pd alsa-utils apulse bluez bluez-alsa fish-shell
+xbps-install -S mangowc helix foot fuzzel wbg iwgtk xdg-desktop-portal-wlr fastfetch
+xbps-install -S yazi ffmpeg 7zip jq poppler fd ripgrep fzf zoxide resvg ImageMagick
 ok "Пакеты установлены"
 
-# Intel Ucode
-question "Установить Intel Ucode?"
-if [ "$answer" = "y" ]; then
-    xbps-install -S intel-ucode
-    ok "Intel Ucode установлен"
-fi
+# Включить службы
+ln -sv /etc/sv/dbus /var/service/
+ln -sv /etc/sv/cronie /var/service/
+ln -sv /etc/sv/tlp /var/service/
+ln -sv /etc/sv/dhcpcd /var/service/
+ln -sv /etc/sv/iwd /var/service/
+ok "Службы включены"
 
-# AMD Ucode
-question "Установить AMD Ucode?"
-if [ "$answer" = "y" ]; then
-    xbps-install -S linux-firmware-amd
-    ok "AMD Ucode установлен"
-fi
-
-# Intel драйверы
-question "Установить Intel драйверы?"
-if [ "$answer" = "y" ]; then
-    xbps-install -S mesa-dri vulkan-loader linux-firmware-intel mesa-vulkan-intel intel-video-accel
-    ok "Intel драйверы установлены"
-fi
-
-# AMD драйверы
-question "Установить AMD драйверы?"
-if [ "$answer" = "y" ]; then
-    xbps-install -S mesa-dri vulkan-loader linux-firmware-amd mesa-vulkan-radeon mesa-vaapi
-    ok "AMD драйверы установлены"
-fi
-
-# Nvidia драйверы
-question "Установить Nvidia драйверы?"
-if [ "$answer" = "y" ]; then
-    xbps-install -S nvidia-firmware nvidia nvidia-vaapi-driver
-    ok "Nvidia драйверы установлены"
-fi
+ok "Настройка завершена"

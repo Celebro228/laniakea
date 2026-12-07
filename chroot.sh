@@ -1,9 +1,5 @@
 #!/bin/sh
-
-ok() {
-    printf "$1 \033[92m[подтверждение]\033[0m "
-    read -r ok
-}
+source ./func.sh
 
 repo=https://repo-default.voidlinux.org/current
 arch=x86_64
@@ -26,3 +22,5 @@ xgenfstab -U /mnt > /mnt/etc/fstab
 echo "[fstab]"
 cat /mnt/etc/fstab
 ok "fstab сгенерирован"
+
+ok "Базовая установка завершена, зайдите в xchroot /mnt /bin/sh и запустите ./base.sh для дальнейшей настройки"
