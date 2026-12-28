@@ -1,15 +1,6 @@
 #!/bin/sh
 source ./func.sh
 
-cp -fv ./config/rc.conf /etc/rc.conf
-cp -fv ./config/libc-locales /etc/default/libc-locales
-xbps-reconfigure -f glibc-locales
-ok "Настройки локализации применены"
-
-cp -fv ./config/grub /etc/default/grub
-grub-mkconfig -o /boot/grub/grub.cfg
-ok "Настройки grub завершены"
-
 cp -fv ./config/tlp.conf /etc/tlp.conf
 ok "Настройки TLP применены"
 
@@ -29,10 +20,7 @@ for user_home in /home/*; do
     ok "Fish установлен по умолчанию для пользователя $username"
 
     cp -fv ./config/mango.conf $user_home/.config/mango/config.conf
-    ok "Mango WM настроен"
+    ok "Mango WM настроен для пользователя $username"
 done
-
-xbps-reconfigure -fa
-ok "xbps reconf"
 
 ok "копирование конфигов завершено"
