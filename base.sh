@@ -22,16 +22,6 @@ if [ "$answer" = "y" ]; then
     ok "Пароль для root установлен"
 fi
 
-# Nonfree
-xbps-install -S void-repo-nonfree
-ok "Репозиторий nonfree включен"
-
-# Установка пакетов
-xbps-install -S iwd dbus cronie tlp tlp-pd alsa-utils apulse bluez bluez-alsa fish-shell
-xbps-install -S mangowc helix foot fuzzel wbg iwgtk xdg-desktop-portal-wlr fastfetch
-xbps-install -S yazi ffmpeg 7zip jq poppler fd ripgrep fzf zoxide resvg ImageMagick
-ok "Пакеты установлены"
-
 # Включить службы
 ln -sv /etc/sv/dbus /var/service/
 ln -sv /etc/sv/cronie /var/service/
@@ -39,5 +29,9 @@ ln -sv /etc/sv/tlp /var/service/
 ln -sv /etc/sv/dhcpcd /var/service/
 ln -sv /etc/sv/iwd /var/service/
 ok "Службы включены"
+
+# Загрузчик
+grub-install --target=x86_64-efi --efi-directory=/boot/efi --bootloader-id="Laniakea"
+ok "Загрузчик установлен"
 
 ok "Настройка завершена"

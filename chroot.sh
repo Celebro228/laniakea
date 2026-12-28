@@ -17,6 +17,24 @@ ok "Базовая система установлена"
 XBPS_ARCH=$arch xbps-install -S -r /mnt -R "$repo" linux-mainline linux-firmware
 ok "Ядро linux-mainline установлено"
 
+
+# Репы
+XBPS_ARCH=$arch xbps-install -S -r /mnt -R "$repo" void-repo-nonfree void-repo-multilib void-repo-multilib-nonfree
+ok "Репозиторий nonfree включен"
+
+# Пакеты
+XBPS_ARCH=$arch xbps-install -S -r /mnt -R "$repo" iwd dbus cronie tlp tlp-pd alsa-utils apulse bluez bluez-alsa fish-shell fastfetch btop lsd grub-x86_64-efi
+ok "Пакеты установлены"
+
+# Оболочка
+XBPS_ARCH=$arch xbps-install -S -r /mnt -R "$repo" mangowc helix foot fuzzel wbg iwgtk xdg-desktop-portal-wlr
+ok "Базовая оболочка установлена"
+
+
+# Менеджер
+XBPS_ARCH=$arch xbps-install -S -r /mnt -R "$repo" yazi ffmpeg 7zip jq poppler fd ripgrep fzf zoxide resvg ImageMagick
+ok "Файловый менеджер установлен"
+
 # Fstab
 xgenfstab -U /mnt > /mnt/etc/fstab
 echo "[fstab]"
